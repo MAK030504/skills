@@ -75,6 +75,14 @@ cd skills
 
 The script detects Claude Code, Cursor or Codex (override with `--host <agent>`), symlinks each skill into place and prints how to connect the MCP. Idempotent.
 
+To install only some skills, name them. `./setup --help` lists the names:
+
+```bash
+./setup social sound
+```
+
+Skills that are already installed stay. An unknown name stops the script before anything changes.
+
 On Windows (Git Bash), symlinks need Developer Mode. Without it, the script copies each skill instead, and running `./setup` again after `git pull` replaces the copies with the new version.
 
 ## Verify
@@ -91,6 +99,17 @@ The agent should call the ImagineArt `get_balance` tool, which spends no credits
 |---|---|
 | `npx skills` | re-run `npx skills add imagine-art/skills` |
 | Claude Code marketplace | `/plugin update imagineart@imagine-art` |
-| Setup script | `cd skills && git pull && ./setup` |
+| Setup script | `cd skills && git pull && ./setup` (add the names if you installed only some skills) |
+
+## Uninstalling
+
+For skills installed with the setup script:
+
+```bash
+./setup --uninstall social sound   # only these
+./setup --uninstall                # every skill the script installed
+```
+
+It removes only links and copies that the script made, including skills that have since left this repo, and lists each one. Any other folder with the same name is left alone. Use the same `--host` or `--target-dir` as when you installed. The ImagineArt MCP stays connected.
 
 For a custom skills directory, run `./setup --host codex --target-dir <directory>`. The default Codex destination is `~/.agents/skills`.
